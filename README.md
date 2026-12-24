@@ -4,7 +4,7 @@
 
 \## Project Overview
 
-A Python-based Employee Management System that uses SQLite for storing employee records and Git for version control.
+A Python-based Employee Management System that uses SQLite for storing employee records and Git/GitHub for version control and team collaboration.
 
 
 
@@ -14,11 +14,17 @@ A Python-based Employee Management System that uses SQLite for storing employee 
 
 \- View all employees
 
+\- Display total employee count
+
 \- Update employee details
 
 \- Delete employees with confirmation
 
-\- Search employees by name or email
+\- Search employees by name
+
+\- Search employees by email
+
+\- Search employees by department
 
 \- Automatic SQLite database and table creation
 
@@ -108,11 +114,13 @@ The SQLite database is created automatically when the application runs.
 
 \- Tested employee listing.
 
+\- Tested total employee count.
+
 \- Tested employee updates.
 
 \- Tested deletion cancellation.
 
-\- Tested employee search.
+\- Tested employee search by name, email, and department.
 
 \- Verified Python syntax using `python -m py\_compile main.py database.py`.
 
@@ -121,6 +129,22 @@ The SQLite database is created automatically when the application runs.
 \## Version Control
 
 Git is used to track project changes through commits and feature branches. GitHub is used for remote repository hosting and Pull Request collaboration.
+
+
+
+Two feature branches were created and merged into the main branch:
+
+\- `feature/employee-search`
+
+\- `feature/employee-count`
+
+
+
+\## Pull Requests
+
+\- PR #1: Enhance employee search by department.
+
+\- PR #2: Add total employee count to employee list.
 
 
 
