@@ -49,9 +49,14 @@ def view_employees():
         "SELECT * FROM employees ORDER BY employee_id"
     ).fetchall()
 
+    total_employees = connection.execute(
+        "SELECT COUNT(*) FROM employees"
+    ).fetchone()[0]
+
     connection.close()
 
     print("\n========== EMPLOYEE LIST ==========")
+    print("Total Employees:", total_employees)
 
     if not employees:
         print("No employees found.")
