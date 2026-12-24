@@ -5,11 +5,11 @@ from database import connect_db
 def add_employee():
     print("\n--- Register Employee ---")
 
-    name = input("Enter employee name: ")
-    email = input("Enter email: ")
-    phone = input("Enter phone number: ")
-    department = input("Enter department: ")
-    designation = input("Enter designation: ")
+    name = input("Enter employee name: ").strip()
+    email = input("Enter email: ").strip()
+    phone = input("Enter phone number: ").strip()
+    department = input("Enter department: ").strip()
+    designation = input("Enter designation: ").strip()
 
     try:
         salary = float(input("Enter salary: "))
@@ -20,7 +20,7 @@ def add_employee():
         print("Invalid salary.")
         return
 
-    joining_date = input("Enter joining date (YYYY-MM-DD): ")
+    joining_date = input("Enter joining date (YYYY-MM-DD): ").strip()
 
     connection = connect_db()
 
@@ -102,11 +102,11 @@ def update_employee():
 
     print("\nEnter new details:")
 
-    name = input("New name: ")
-    email = input("New email: ")
-    phone = input("New phone: ")
-    department = input("New department: ")
-    designation = input("New designation: ")
+    name = input("New name: ").strip()
+    email = input("New email: ").strip()
+    phone = input("New phone: ").strip()
+    department = input("New department: ").strip()
+    designation = input("New designation: ").strip()
 
     try:
         salary = float(input("New salary: "))
@@ -119,7 +119,7 @@ def update_employee():
         connection.close()
         return
 
-    joining_date = input("New joining date (YYYY-MM-DD): ")
+    joining_date = input("New joining date (YYYY-MM-DD): ").strip()
 
     try:
         connection.execute("""
@@ -166,7 +166,7 @@ def delete_employee():
         print("Name:", employee[1])
         print("Email:", employee[2])
 
-        confirm = input("Confirm deletion? (yes/no): ")
+        confirm = input("Confirm deletion? (yes/no): ").strip()
 
         if confirm.lower() == "yes":
             connection.execute(
@@ -188,17 +188,35 @@ def delete_employee():
 def search_employee():
     print("\n--- Search Employee ---")
 
-    keyword = input("Enter employee name or email: ").strip()
+    keyword = input(
+        "Enter employee name, email, or department: "
+    ).strip()
+
+    if not keyword:
+        print("Search keyword cannot be empty.")
+        return
 
     connection = connect_db()
 
-    employees = connection.execute("""
-        SELECT * FROM employees
-        WHERE name LIKE ? OR email LIKE ?
-        ORDER BY employee_id
-    """, (f"%{keyword}%", f"%{keyword}%")).fetchall()
+    try:
+        employees = connection.execute("""
+            SELECT * FROM employees
+            WHERE name LIKE ?
+               OR email LIKE ?
+               OR department LIKE ?
+            ORDER BY employee_id
+        """, (
+            f"%{keyword}%",
+            f"%{keyword}%",
+            f"%{keyword}%"
+        )).fetchall()
 
-    connection.close()
+    except Exception as error:
+        print("Search error:", error)
+        return
+
+    finally:
+        connection.close()
 
     if not employees:
         print("No matching employees found.")
@@ -215,6 +233,8 @@ def search_employee():
         print("Designation:", employee[5])
         print("Salary:", employee[6])
         print("Joining Date:", employee[7])
+
+    print("\n====================================")
 
 
 def main():
